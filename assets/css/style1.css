@@ -1,0 +1,392 @@
+/* ═══════════════════════════════════════════════════════
+   DelphianLogic — Portfolio Showcase  |  style.css
+   ═══════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap');
+
+/* ── Reset / Base ───────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: #0b1e30;
+  color: #ffffff;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* ── Page Header ────────────────────────────────────── */
+.page-header {
+  text-align: center;
+  padding: 3.5rem 1rem 2.5rem;
+}
+
+.page-header__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  margin-bottom: 0.5rem;
+}
+
+.page-header__sub {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.5);
+  margin: 0;
+}
+
+/* ── Loading Spinner ────────────────────────────────── */
+#showcase-loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 4rem 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.9rem;
+}
+
+.dl-spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid rgba(255,255,255,0.15);
+  border-top-color: #3ab4c8;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Showcase Grid ──────────────────────────────────── */
+#showcase {
+  display: none; /* shown after AJAX load */
+}
+
+.showcase-inner {
+  display: grid;
+  grid-template-columns: 250px 1fr 1fr;
+  min-height: 420px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Column 1 : Category Tabs ───────────────────────── */
+.col-tabs {
+  background: #eef0f4;
+  padding: 1.4rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tab-btn {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  transition: background 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.tab-btn:hover { background: rgba(255,255,255,0.65); }
+
+.tab-btn.active {
+  background: #ffffff;
+  box-shadow: 0 2px 14px rgba(0,0,0,0.12);
+}
+
+/* Arrow pointer on active tab */
+.tab-btn.active::after {
+  content: '◀';
+  position: absolute;
+  right: -11px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #3ab4c8;
+  font-size: 0.95rem;
+  z-index: 2;
+  line-height: 1;
+}
+
+.tab-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 10px;
+  background: #fff;
+  border: 1.5px solid #dde1e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 0.2s;
+}
+
+.tab-btn.active .tab-icon { border-color: #c8cdd8; }
+.tab-icon svg { width: 28px; height: 28px; }
+.tab-icon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+}
+
+.tab-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #1d2a3a;
+}
+
+/* ── Column 2 : Slider ──────────────────────────────── */
+.col-slider {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2.4rem 2rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.4s ease;
+}
+
+#slider-track {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide { display: none; flex-direction: column; }
+.slide.active {
+  display: flex;
+  align-items: center;
+  animation: fadeUp 0.35s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.slide-eyebrow {
+  display: inline-block;
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 4px;
+  margin-bottom: 1.3rem;
+  width: fit-content;
+  text-align: center;
+}
+
+.slide-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  margin-bottom: 2rem;
+  max-width: 320px;
+  text-align: center;
+}
+
+.slide-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: 'Barlow', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.slide-cta .cta-text {
+  border-bottom: 2px solid rgba(255,255,255,0.5);
+  padding-bottom: 1px;
+}
+
+/* Slider dots */
+.slider-footer {
+  margin-top: 2.2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.slider-dots {
+  display: flex;
+  gap: 9px;
+  justify-content: center;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.32);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.dot.active {
+  background: #fff;
+  transform: scale(1.15);
+}
+
+/* ── Column 3 : Image Grid ──────────────────────────── */
+.col-image {
+  background: #0f1e2d;
+  overflow: hidden;
+}
+
+.image-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  height: 100%;
+  gap: 2px;
+  background: #0a1520;
+}
+
+.image-cell {
+  background: #152333;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-cell--single {
+  grid-column: 1 / -1;
+  grid-row: 1 / -1;
+}
+
+.image-cell img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease, opacity 0.3s;
+  opacity: 0.85;
+}
+
+.image-cell:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+/* ── Error Alert ────────────────────────────────────── */
+#showcase-error { display: none; }
+
+/* ── Mobile Accordion ───────────────────────────────── */
+#mobile-showcase { display: none; padding-bottom: 2rem; }
+
+.accordion-item {
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.accordion-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 1rem 0;
+  background: transparent;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  color: #fff;
+}
+
+.accordion-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.accordion-icon svg { width: 24px; height: 24px; }
+.accordion-icon img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.accordion-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  flex: 1;
+  text-align: left;
+}
+
+.accordion-chevron {
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.45);
+  transition: transform 0.25s;
+}
+
+.accordion-item.open .accordion-chevron { transform: rotate(180deg); }
+
+.accordion-body {
+  display: none;
+  padding: 0 0 1rem 58px;
+}
+
+.accordion-item.open .accordion-body { display: block; }
+
+.accordion-slide {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+.accordion-slide:last-child { border-bottom: none; }
+
+.accordion-slide-eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 0.25rem;
+}
+
+.accordion-slide-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.4;
+}
+
+/* ── Responsive ─────────────────────────────────────── */
+@media (max-width: 900px) {
+  .showcase-inner {
+    grid-template-columns: 200px 1fr;
+  }
+  .col-image { display: none; }
+}
+
+@media (max-width: 640px) {
+  #showcase        { display: none !important; }
+  #mobile-showcase { display: block !important; }
+  .page-header__title { font-size: 2rem; }
+}
